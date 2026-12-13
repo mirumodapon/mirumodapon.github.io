@@ -55,7 +55,7 @@ export default defineExplore({
     },
     {
       name: 'Home',
-      url: '../',
+      url: '../start/',
       icon: 'home',
       description: '街機風格的個人首頁',
       tags: ['首頁'],

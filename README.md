@@ -1,8 +1,9 @@
 # mirumo.net
 
-一個街機風格的個人首頁，以及它使用的 UI 元件庫。
+mirumo.net 的個人網站：網站首頁、街機風格的起始頁，以及它們使用的 UI 元件庫。
 
-- **首頁**：GitHub Pages 網站根目錄 `/`
+- **網站首頁**：GitHub Pages 網站根目錄 `/`
+- **起始頁**：`/start/`
 - **Apps 清單**：`/apps/`
 - **專案清單**：`/projects/`
 - **喜愛清單**：`/likes/`
@@ -16,13 +17,13 @@
 
 | 路徑                     | 套件                    | 內容                                    |
 | ------------------------ | ----------------------- | --------------------------------------- |
-| `apps/home`              | `@mirumo/home`          | 首頁（Vite + React）                    |
+| `apps/index`             | `@mirumo/index`         | 網站首頁與根目錄的 markdown 頁面        |
+| `apps/home`              | `@mirumo/home`          | 街機風格的起始頁（Vite + React）        |
 | `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）               |
 | `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）                |
 | `apps/likes-list`        | `@mirumo/likes-list`    | 喜愛的工具與事物清單（Vite + React）    |
 | `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）          |
 | `apps/mkedit`            | `@mirumo/mkedit`        | Markdown 編輯器與即時預覽               |
-| `apps/content`           | `@mirumo/content`       | 根目錄的 markdown 頁面（如關於頁）      |
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                          |
 | `packages/arcade-ui`     | `@mirumo/arcade-ui`     | 街機風格的 React 元件與樣式             |
 | `packages/catppuccin-ui` | `@mirumo/catppuccin-ui` | Catppuccin 主題的 React 元件與樣式      |
@@ -53,13 +54,13 @@
 ```sh
 pnpm install
 
-pnpm --filter @mirumo/home dev           # 首頁
+pnpm --filter @mirumo/index dev          # 網站首頁與 /about/ 等頁面
+pnpm --filter @mirumo/home dev           # 起始頁
 pnpm --filter @mirumo/apps-list dev      # Apps 清單
 pnpm --filter @mirumo/projects-list dev  # 專案清單
 pnpm --filter @mirumo/likes-list dev     # 喜愛清單
 pnpm --filter @mirumo/sm dev             # 大字訊息
 pnpm --filter @mirumo/mkedit dev         # Markdown 編輯器
-pnpm --filter @mirumo/content dev        # Markdown 頁面（首頁列出所有頁面）
 pnpm --filter @mirumo/storybook dev      # Storybook
 ```
 
@@ -72,13 +73,13 @@ pnpm lint            # oxlint
 pnpm typecheck       # 所有套件的 TypeScript 檢查
 pnpm test            # 所有套件的測試（Vitest）
 
+pnpm --filter @mirumo/index build       # 輸出到 apps/index/dist/
 pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
 pnpm --filter @mirumo/apps-list build   # 輸出到 apps/apps-list/dist/
 pnpm --filter @mirumo/projects-list build  # 輸出到 apps/projects-list/dist/
 pnpm --filter @mirumo/likes-list build  # 輸出到 apps/likes-list/dist/
 pnpm --filter @mirumo/sm build          # 輸出到 apps/sm/dist/
 pnpm --filter @mirumo/mkedit build      # 輸出到 apps/mkedit/dist/
-pnpm --filter @mirumo/content build     # 輸出到 apps/content/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
 ```
 
@@ -88,11 +89,21 @@ pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-sta
 
 `pnpm-workspace.yaml` 設了 `stream: true`：`pnpm -r build`、`pnpm test` 這類遞迴指令會把每個套件的輸出逐行印出（前面加上套件路徑），不會像預設那樣在終端機上原地重繪、只留下摘要。
 
-## 首頁
+## 網站首頁
+
+`apps/index` 是網站根目錄 `/` 的頁面：自我介紹、社群連結，以及前往網站各區（Projects、Apps、Likes、About、起始頁等）的卡片。樣式用 `@mirumo/catppuccin-ui`，跟各個清單頁一致，可以切換 Latte / Mocha。
+
+**修改內容**：文字與連結都在 `apps/index/site.config.ts`：`sections` 是主要的卡片（每張可以指定 Catppuccin 的 accent 色），`more` 是下方的小連結。站內連結用 `./apps/` 這樣的相對路徑。
+
+**Router**：首頁與 `apps/index/pages/` 的 markdown 頁面（如 `/about/`）共用同一個外框：頂部的 `MIRUMO.NET`（連回首頁）與主題按鈕、底部的 footer。在這些頁面之間點連結不會重新載入整頁，只換內容與標題，上一頁／下一頁也照常運作；連到其他 app（`/apps/`、`/projects/` 等）則是一般的換頁。每個路徑仍然各自輸出 HTML（markdown 頁面含預先渲染的內容與 meta），直接打開網址或重新整理都沒問題。網站部署在子路徑（例如 `/mirumo.net/`）時，router 會從目前的網址推算出網站的根目錄。
+
+## 起始頁
+
+`apps/home` 部署在 `/start/`。
 
 ### Workspace
 
-- **多個 workspace**：首頁可以有多個 workspace，各自有自己的版面與內容，彼此獨立。
+- **多個 workspace**：起始頁可以有多個 workspace，各自有自己的版面與內容，彼此獨立。
 - **切換**：用網址的 hash 切換，例如 `#2` 或 `#0x02`。
 - **右上角的 STAGE**：顯示目前是第幾個 workspace，例如 `STAGE 0x01`。
 
@@ -176,7 +187,7 @@ export default {
 
 ## Markdown 編輯器 `apps/mkedit`
 
-左邊寫 markdown，右邊即時預覽。預覽直接在瀏覽器裡跑 `@mirumo/markdown` 的渲染器，樣式用 `@mirumo/page` 的 `PageContent`，所以看到的就是放進 `apps/content/pages/` 後的樣子。
+左邊寫 markdown，右邊即時預覽。預覽直接在瀏覽器裡跑 `@mirumo/markdown` 的渲染器，樣式用 `@mirumo/page` 的 `PageContent`，所以看到的就是放進 `apps/index/pages/` 後的樣子。
 
 - **編輯器**：CodeMirror 6，markdown 語法上色，code block 內依語言上色，開頭的 frontmatter 以 YAML 上色；顏色讀 Catppuccin 變數，跟著亮暗切換。
 - **預覽**：停止輸入 150ms 後重新渲染，舊的結果會被丟掉。markdown-it、Shiki 與 YAML 在第一次預覽時才載入，編輯器會先出現。
@@ -289,9 +300,9 @@ markdown 的版面樣式（`.page-markdown`）在 `@mirumo/page/markdown.css`，
 
 ## 單頁 `@mirumo/page`
 
-一份 markdown 就是一個頁面。版面是 Catppuccin：標題與說明，下面是 markdown 內文；主題切換固定在右下角，捲動時也不會離開畫面。
+一份 markdown 就是一個頁面。版面是 Catppuccin：標題與說明，下面是 markdown 內文；主題切換按鈕（只有 icon）在標題列右邊。
 
-`apps/content` 放網站根目錄的頁面，`pages/` 裡每個 `.md` 是一頁，路徑跟著檔名：
+網站根目錄的頁面放在 `apps/index/pages/`，跟網站首頁同一個 app 一起 build。每個 `.md` 是一頁，路徑跟著檔名：
 
 | 檔案                   | 網址            |
 | ---------------------- | --------------- |
@@ -299,9 +310,13 @@ markdown 的版面樣式（`.page-markdown`）在 `@mirumo/page/markdown.css`，
 | `pages/notes/first.md` | `/notes/first/` |
 | `pages/notes/index.md` | `/notes/`       |
 
-新增一頁只要在 `pages/` 加一個檔案。資料夾裡另外只有 `page.config.ts`、`package.json`、`tsconfig.json`，以及一行的 `vite.config.ts`（`export { default } from '@mirumo/page/vite'`）。
+新增一頁只要在 `pages/` 加一個檔案。全局設定在 `apps/index/page.config.ts`。
 
-**直接放進根目錄**：部署時 `apps/content/dist/` 的內容直接合併到 `site/` 根目錄，跟首頁放在一起，所以 `pages/about.md` 上線後就是 `/about/`。打包出來的 JS、CSS 與字型放在 `page-assets/`，不會跟首頁的 `assets/` 混在一起。不要建立 `pages/index.md`，它會產生根目錄的 `index.html` 而跟首頁衝突；部署腳本遇到任何同名檔案都會停下來並指出是哪個檔案。
+**放進其他 app**：`apps/index` 的 `vite.config.ts` 把 `page({ entry: 'src/main.tsx' })` 外掛跟自己的 `index.html` 一起用，`build.rollupOptions.input` 裡的首頁會跟 markdown 頁面合併成同一次 build。外掛只處理有對應 `.md` 的 HTML，根目錄已經有 `index.html` 時，dev server 也不會用頁面列表蓋掉它。單獨成一個 app 時，`vite.config.ts` 只要一行 `export { default } from '@mirumo/page/vite'`。網站首頁跟這些頁面共用 `page:theme`，所以深淺色設定會一起切換。
+
+**`entry` 選項**：設定後，每個 markdown 頁面載入的是這個 app 自己的模組，而不是 `@mirumo/page` 內建的 `mountPage`。外掛會在頁面的 `<head>` 加上 `<meta name="page-slug" content="about">`，app 從 `@mirumo/page/documents` 拿到所有頁面（`{ [slug]: () => import(...) }`，用到才載入），自己決定怎麼顯示。
+
+**放在根目錄**：`apps/index/dist/` 整個放在 `site/` 根目錄，所以 `pages/about.md` 上線後就是 `/about/`。不要建立 `pages/index.md`，根目錄的 `index.html` 是網站首頁。
 
 設定分兩層：`page.config.ts` 是所有頁面共用的全局設定，每個 `.md` 的 frontmatter 是該頁的設定，兩邊都有的欄位以 frontmatter 為準。
 
@@ -358,7 +373,7 @@ meta:
 
 ## 彩蛋 `@mirumo/easter-egg`
 
-把 ASCII 彩蛋藏在 HTML 註解裡的 Vite 外掛：打開網頁原始碼，`<!doctype html>` 下面就會看到。目前首頁（`apps/home`）使用 `defaults`。
+把 ASCII 彩蛋藏在 HTML 註解裡的 Vite 外掛：打開網頁原始碼，`<!doctype html>` 下面就會看到。目前起始頁（`apps/home`）使用 `defaults`。
 
 **彩蛋**：每個彩蛋是 `packages/easter-egg/eggs/` 裡的一個 `.txt`，檔名就是名稱（英數、`-`、`_`）。內容照原樣放進 `<!--` 與 `-->` 之間，只會去掉前後的空行、每行結尾的空白，以及把 Windows 換行換成 `\n`。
 
@@ -375,7 +390,7 @@ import { easterEgg } from '@mirumo/easter-egg'
 plugins: [react(), tailwindcss(), easterEgg('defaults')]
 ```
 
-設定來自 explore / page 套件的 app（Apps 清單、專案清單、`apps/content`）用 `mergeConfig` 加上去：
+設定來自 explore / page 套件的 app（Apps 清單、專案清單）用 `mergeConfig` 加上去：
 
 ```ts
 export default mergeConfig(config, { plugins: [easterEgg('defaults')] })
@@ -398,18 +413,19 @@ GitHub Actions（`.github/workflows/`）：
 - **`ci.yml`**：每次 push 與 PR，執行格式、lint、型別、測試，再用 `pnpm -r build` build 所有 app。
 - **`pages.yml`**：push 到 `main` 時執行 `node scripts/deploy.ts` 組出 `site/`，再上傳到 GitHub Pages。
 
-**組出網站**：`scripts/deploy.ts` build 所有要上線的 app，並照下表放進 `site/`（已在 `.gitignore`）。本機可以用 `pnpm build:site` 執行，跟 GitHub Actions 產生的內容相同；要新增或搬移路徑，改腳本裡的 `targets`。多個 app 放在同一個路徑時（例如首頁與 `apps/content` 都在根目錄）會合併，遇到同名檔案就停下來，不會互相覆蓋。
+**組出網站**：`scripts/deploy.ts` build 所有要上線的 app，並照下表放進 `site/`（已在 `.gitignore`）。本機可以用 `pnpm build:site` 執行，跟 GitHub Actions 產生的內容相同；要新增或搬移路徑，改腳本裡的 `targets`。多個 app 放在同一個路徑時會合併，遇到同名檔案就停下來，不會互相覆蓋。
 
-| 路徑          | 內容                                  |
-| ------------- | ------------------------------------- |
-| `/`           | 首頁                                  |
-| `/about/` 等  | `apps/content` 的頁面，直接放在根目錄 |
-| `/apps/`      | Apps 清單                             |
-| `/projects/`  | 專案清單                              |
-| `/likes/`     | 喜愛清單                              |
-| `/sm/`        | 大字訊息                              |
-| `/mkedit/`    | Markdown 編輯器                       |
-| `/storybook/` | Storybook                             |
+| 路徑          | 內容                                 |
+| ------------- | ------------------------------------ |
+| `/`           | 網站首頁                             |
+| `/about/` 等  | `apps/index/pages/` 的 markdown 頁面 |
+| `/apps/`      | Apps 清單                            |
+| `/projects/`  | 專案清單                             |
+| `/likes/`     | 喜愛清單                             |
+| `/start/`     | 起始頁                               |
+| `/sm/`        | 大字訊息                             |
+| `/mkedit/`    | Markdown 編輯器                      |
+| `/storybook/` | Storybook                            |
 
 ```sh
 pnpm build:site                                  # build 全部並組出 site/
