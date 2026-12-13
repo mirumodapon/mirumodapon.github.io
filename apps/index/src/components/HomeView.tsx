@@ -81,28 +81,6 @@ export function HomeView({ site }: { site: SiteConfig }) {
           ))}
         </ul>
       </section>
-
-      {site.more.length > 0 && (
-        <section className="ctp:flex ctp:flex-col ctp:gap-3" aria-labelledby="more-title">
-          <h2 id="more-title" className="ctp:text-sm ctp:font-bold ctp:text-subtext0">
-            {site.moreTitle}
-          </h2>
-          <ul className="ctp:flex ctp:flex-wrap ctp:gap-2">
-            {site.more.map((link) => (
-              <li key={link.url}>
-                <a
-                  href={link.url}
-                  {...linkTarget(link.url)}
-                  className="ctp:inline-flex ctp:items-center ctp:gap-1.5 ctp:rounded-full ctp:border ctp:border-surface1 ctp:px-3 ctp:py-1 ctp:text-sm ctp:text-subtext1 ctp:transition ctp:hover:border-lavender ctp:hover:text-text"
-                >
-                  <CtpIcon name={link.icon} />
-                  {link.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   )
 }

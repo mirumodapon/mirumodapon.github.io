@@ -93,7 +93,7 @@ pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-sta
 
 `apps/index` 是網站根目錄 `/` 的頁面：自我介紹、社群連結，以及前往網站各區（Projects、Apps、Likes、About、起始頁等）的卡片。樣式用 `@mirumo/catppuccin-ui`，跟各個清單頁一致，可以切換 Latte / Mocha。
 
-**修改內容**：文字與連結都在 `apps/index/site.config.ts`：`sections` 是主要的卡片（每張可以指定 Catppuccin 的 accent 色），`more` 是下方的小連結。站內連結用 `./apps/` 這樣的相對路徑。
+**修改內容**：文字與連結都在 `apps/index/site.config.ts`：`sections` 是主要的卡片（每張可以指定 Catppuccin 的 accent 色）。站內連結用 `./apps/` 這樣的相對路徑。
 
 **Router**：首頁與 `apps/index/pages/` 的 markdown 頁面（如 `/about/`）共用同一個外框：頂部的 `MIRUMO.NET`（連回首頁）與主題按鈕、底部的 footer。在這些頁面之間點連結不會重新載入整頁，只換內容與標題，上一頁／下一頁也照常運作；連到其他 app（`/apps/`、`/projects/` 等）則是一般的換頁。每個路徑仍然各自輸出 HTML（markdown 頁面含預先渲染的內容與 meta），直接打開網址或重新整理都沒問題。網站部署在子路徑（例如 `/mirumo.net/`）時，router 會從目前的網址推算出網站的根目錄。
 

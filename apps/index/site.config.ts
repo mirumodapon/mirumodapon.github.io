@@ -64,11 +64,5 @@ export default defineSite({
       accent: 'teal',
     },
   ],
-  moreTitle: '其他小角落',
-  more: [
-    { name: 'Screen Message', url: './sm/', icon: 'message-2' },
-    { name: 'MKEdit', url: './mkedit/', icon: 'markdown' },
-    { name: 'Storybook', url: './storybook/', icon: 'components' },
-  ],
   footer: '© 2026 Mirumo',
 })

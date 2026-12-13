@@ -22,8 +22,6 @@ export type SiteConfig = {
   socials: SiteLink[]
   sectionsTitle: string
   sections: SiteSection[]
-  moreTitle: string
-  more: SiteLink[]
   footer: string
 }
 
