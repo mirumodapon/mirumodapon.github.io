@@ -106,7 +106,12 @@ export function ExplorePage({
             <h1 className="ctp:text-2xl ctp:font-bold ctp:text-text">{title}</h1>
             {subtitle && <p className="ctp:text-sm ctp:text-subtext0">{subtitle}</p>}
           </div>
-          <CtpThemeToggle mode={theme} onChange={setTheme} labels={labels.theme} />
+          <CtpThemeToggle
+            mode={theme}
+            onChange={setTheme}
+            labels={labels.theme}
+            tooltipSide="bottom"
+          />
         </header>
 
         {selected ? (

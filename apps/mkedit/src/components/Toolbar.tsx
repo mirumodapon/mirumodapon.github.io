@@ -76,13 +76,7 @@ export function Toolbar({
         ))}
       </div>
       <CtpIconButton icon="help" label={labels.helpButton} tooltipSide="bottom" onClick={onHelp} />
-      <CtpThemeToggle
-        mode={theme}
-        onChange={setTheme}
-        labels={labels.theme}
-        iconOnly
-        tooltipSide="bottom"
-      />
+      <CtpThemeToggle mode={theme} onChange={setTheme} labels={labels.theme} tooltipSide="bottom" />
     </header>
   )
 }

@@ -11,7 +11,10 @@ export type CtpIconButtonProps = Omit<ComponentProps<'button'>, 'children' | 'ar
   tooltipSide?: CtpTooltipSide
 }
 
-const tooltipSides: Record<CtpTooltipSide, string> = {
+export const tooltipClass =
+  'ctp:pointer-events-none ctp:absolute ctp:right-0 ctp:z-10 ctp:rounded-md ctp:bg-crust ctp:px-2 ctp:py-1 ctp:text-xs ctp:whitespace-nowrap ctp:text-text ctp:opacity-0 ctp:shadow-lg ctp:transition-opacity ctp:group-hover:opacity-100 ctp:group-has-focus-visible:opacity-100'
+
+export const tooltipSides: Record<CtpTooltipSide, string> = {
   top: 'ctp:bottom-full ctp:mb-2',
   bottom: 'ctp:top-full ctp:mt-2',
 }
@@ -37,13 +40,7 @@ export function CtpIconButton({
       >
         <CtpIcon name={icon} className="ctp:text-[1.125rem]" />
       </button>
-      <span
-        aria-hidden
-        className={clsx(
-          'ctp:pointer-events-none ctp:absolute ctp:right-0 ctp:z-10 ctp:rounded-md ctp:bg-crust ctp:px-2 ctp:py-1 ctp:text-xs ctp:whitespace-nowrap ctp:text-text ctp:opacity-0 ctp:shadow-lg ctp:transition-opacity ctp:group-hover:opacity-100 ctp:group-has-focus-visible:opacity-100',
-          tooltipSides[tooltipSide],
-        )}
-      >
+      <span aria-hidden className={clsx(tooltipClass, tooltipSides[tooltipSide])}>
         {label}
       </span>
     </span>

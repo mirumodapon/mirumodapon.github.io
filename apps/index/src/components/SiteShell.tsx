@@ -44,7 +44,6 @@ export function SiteShell({
             mode={theme}
             onChange={setTheme}
             labels={themeLabels}
-            iconOnly
             tooltipSide="bottom"
           />
         </header>

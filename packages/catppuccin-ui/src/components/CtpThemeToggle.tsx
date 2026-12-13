@@ -1,6 +1,7 @@
-import { nextThemeMode, type ThemeMode } from '@mirumo/feat-ui'
-import { CtpButton } from './CtpButton'
-import { CtpIconButton, type CtpTooltipSide } from './CtpIconButton'
+import type { ThemeMode } from '@mirumo/feat-ui'
+import { clsx } from 'clsx'
+import { CtpIcon } from './CtpIcon'
+import { tooltipClass, tooltipSides, type CtpTooltipSide } from './CtpIconButton'
 
 export type CtpThemeLabels = Record<ThemeMode, string>
 
@@ -10,41 +11,59 @@ export const ctpThemeLabels: CtpThemeLabels = {
   dark: 'Mocha',
 }
 
-const icons: Record<ThemeMode, string> = {
-  system: 'device-desktop',
-  light: 'sun',
-  dark: 'moon',
-}
+const options: readonly { mode: ThemeMode; icon: string }[] = [
+  { mode: 'light', icon: 'sun' },
+  { mode: 'dark', icon: 'moon' },
+  { mode: 'system', icon: 'device-desktop' },
+]
 
 export type CtpThemeToggleProps = {
   mode: ThemeMode
   onChange: (mode: ThemeMode) => void
   labels?: CtpThemeLabels
-  iconOnly?: boolean
+  /** Accessible name of the whole switch. */
+  label?: string
   tooltipSide?: CtpTooltipSide
 }
 
+/** One icon button per theme: the current one is highlighted, a click picks another. */
 export function CtpThemeToggle({
   mode,
   onChange,
   labels = ctpThemeLabels,
-  iconOnly = false,
+  label = '主題',
   tooltipSide = 'top',
 }: CtpThemeToggleProps) {
-  const toggle = () => onChange(nextThemeMode[mode])
-  if (!iconOnly) {
-    return (
-      <CtpButton prefix={icons[mode]} onClick={toggle}>
-        {labels[mode]}
-      </CtpButton>
-    )
-  }
   return (
-    <CtpIconButton
-      icon={icons[mode]}
-      label={labels[mode]}
-      tooltipSide={tooltipSide}
-      onClick={toggle}
-    />
+    <div
+      role="group"
+      aria-label={label}
+      className="ctp:inline-flex ctp:items-center ctp:gap-0.5 ctp:rounded-lg ctp:border ctp:border-surface1 ctp:p-0.5"
+    >
+      {options.map((option) => {
+        const active = option.mode === mode
+        return (
+          <span key={option.mode} className="ctp:group ctp:relative ctp:inline-flex">
+            <button
+              type="button"
+              aria-label={labels[option.mode]}
+              aria-pressed={active}
+              onClick={() => onChange(option.mode)}
+              className={clsx(
+                'ctp:grid ctp:size-7 ctp:cursor-pointer ctp:place-items-center ctp:rounded-md ctp:transition',
+                active
+                  ? 'ctp:bg-surface0 ctp:text-mauve'
+                  : 'ctp:text-overlay1 ctp:hover:bg-surface0/50 ctp:hover:text-text',
+              )}
+            >
+              <CtpIcon name={option.icon} className="ctp:text-[1rem]" />
+            </button>
+            <span aria-hidden className={clsx(tooltipClass, tooltipSides[tooltipSide])}>
+              {labels[option.mode]}
+            </span>
+          </span>
+        )
+      })}
+    </div>
   )
 }

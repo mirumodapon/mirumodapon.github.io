@@ -40,12 +40,3 @@ export const Mode: Story = {
 export const Labels: Story = {
   args: { labels: { system: 'System', light: 'Light', dark: 'Dark' } },
 }
-
-export const IconOnly: Story = {
-  args: { iconOnly: true, tooltipSide: 'bottom' },
-  argTypes: { mode: { control: false } },
-  render: function Render(args) {
-    const [mode, setMode] = useState<ThemeMode>('system')
-    return <CtpThemeToggle {...args} mode={mode} onChange={setMode} />
-  },
-}

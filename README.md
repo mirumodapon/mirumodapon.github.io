@@ -237,8 +237,8 @@ import '@mirumo/catppuccin-ui/index.css'
 
 - **前綴**：元件以 `Ctp` 開頭。跟 arcade-ui 一樣由套件負責 Tailwind，使用 `prefix(ctp)`：class 寫成 `ctp:bg-mantle`，CSS 變數是 `--ctp-color-*`。使用端自己的 class 也要加 `ctp:`。
 - **配色**：預設是 Latte（亮色），系統為暗色時切成 Mocha。`<html data-theme="light|dark">` 可以固定其中一個；`data-theme` 也能放在任何元素上，只影響它底下的內容。
-- **主題切換**：`CtpThemeToggle` 搭配 feat-ui 的 `useThemeMode`。
-- **只有 icon 的按鈕**：`CtpIconButton` 用 `label` 當 `aria-label`，滑鼠移過去或鍵盤聚焦時顯示同樣文字的提示，`tooltipSide` 決定在上方或下方。`CtpThemeToggle` 的 `iconOnly` 就是用它。
+- **主題切換**：`CtpThemeToggle` 搭配 feat-ui 的 `useThemeMode`。亮色、暗色、跟隨系統三個 icon 並排，目前的模式會亮起來，點一下就切到那個模式；每個 icon 都有 `aria-label` 與提示文字。
+- **只有 icon 的按鈕**：`CtpIconButton` 用 `label` 當 `aria-label`，滑鼠移過去或鍵盤聚焦時顯示同樣文字的提示，`tooltipSide` 決定在上方或下方。`CtpThemeToggle` 的提示文字也一樣。
 - **注意**：palette 有 `base` 這個顏色，所以 `ctp:text-base` 是文字顏色而不是字級，要指定字級請用 `ctp:text-[1rem]` 之類的寫法。
 - **Story**：放在 `apps/storybook/src/catppuccin/`，每個 story 並排顯示 Latte 與 Mocha。
 

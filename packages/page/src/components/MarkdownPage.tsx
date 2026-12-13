@@ -26,7 +26,6 @@ export function MarkdownPage({ config = {}, document }: MarkdownPageProps) {
               mode={theme}
               onChange={setTheme}
               labels={themeLabels}
-              iconOnly
               tooltipSide="bottom"
             />
           }

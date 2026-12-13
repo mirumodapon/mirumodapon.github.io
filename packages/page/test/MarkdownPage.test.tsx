@@ -23,7 +23,7 @@ describe('MarkdownPage', () => {
   it('puts the theme toggle in the header, after the heading', () => {
     const html = renderToStaticMarkup(<MarkdownPage document={document} />)
     expect(html).toMatch(
-      /自我介紹<\/p><\/div><span[^>]*><button[^>]*aria-label="跟隨系統"[^>]*><i class="ti ti-device-desktop/,
+      /自我介紹<\/p><\/div><div role="group" aria-label="主題"[^>]*>.*<\/div><\/header>/,
     )
   })
 })

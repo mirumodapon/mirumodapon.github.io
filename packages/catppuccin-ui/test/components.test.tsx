@@ -45,17 +45,20 @@ describe('CtpCard', () => {
 })
 
 describe('CtpThemeToggle', () => {
-  it('labels the current mode', () => {
+  it('shows one icon button per theme and marks the current one', () => {
     const html = renderToStaticMarkup(<CtpThemeToggle mode="dark" onChange={() => {}} />)
-    expect(html).toContain('ti-moon')
-    expect(html).toContain('Mocha')
+    expect(html).toMatch(/<div role="group" aria-label="主題"/)
+    expect(html).toMatch(/aria-label="Latte" aria-pressed="false"[^>]*><i class="ti ti-sun/)
+    expect(html).toMatch(/aria-label="Mocha" aria-pressed="true"[^>]*><i class="ti ti-moon/)
+    expect(html).toMatch(
+      /aria-label="跟隨系統" aria-pressed="false"[^>]*><i class="ti ti-device-desktop/,
+    )
   })
 
-  it('shows only the icon with the label as a tooltip', () => {
+  it('repeats each label as a tooltip on the chosen side', () => {
     const html = renderToStaticMarkup(
-      <CtpThemeToggle mode="light" onChange={() => {}} iconOnly tooltipSide="bottom" />,
+      <CtpThemeToggle mode="light" onChange={() => {}} tooltipSide="bottom" />,
     )
-    expect(html).toMatch(/<button[^>]*aria-label="Latte"[^>]*><i class="ti ti-sun/)
     expect(html).toMatch(/<span aria-hidden="true" class="[^"]*ctp:top-full[^"]*">Latte<\/span>/)
   })
 })
