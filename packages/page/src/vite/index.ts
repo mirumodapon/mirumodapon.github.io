@@ -4,7 +4,7 @@ import { createMarkdown, type MarkdownRenderer } from '@mirumo/markdown'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, normalizePath, runnerImport, type Plugin } from 'vite'
-import type { PageConfig } from '../config'
+import { slugMetaName, type PageConfig } from '../config'
 import { loadPage } from './document'
 import { htmlFile, listPages, slugFromUrl, type PageFile } from './pages'
 
@@ -14,6 +14,8 @@ const entryUrl = (slug: string) => `/@page/entry.js?slug=${encodeURIComponent(sl
 const documentUrl = (slug: string) => `/@page/document.js?slug=${encodeURIComponent(slug)}`
 const entryPrefix = '\0page-entry:'
 const documentPrefix = '\0page-document:'
+const documentsUrl = '@mirumo/page/documents'
+const documentsId = '\0page-documents'
 
 const themePreload = `try {
   const theme = localStorage.getItem(${JSON.stringify(themeStorageKey)})
@@ -23,6 +25,12 @@ const themePreload = `try {
 export type PagePluginOptions = {
   config?: string
   content?: string
+  /**
+   * An app module to load on every page instead of `mountPage`, relative to the root
+   * (e.g. `src/main.tsx`). It finds the current page in `<meta name="page-slug">` and
+   * every page in `@mirumo/page/documents`.
+   */
+  entry?: string
 }
 
 function virtualSlug(id: string, url: string): string | undefined {
@@ -41,6 +49,7 @@ function pageList(pages: PageFile[]): string {
 export function page({
   config = 'page.config.ts',
   content = 'pages',
+  entry,
 }: PagePluginOptions = {}): Plugin {
   let root = ''
   let configPath = ''
@@ -103,7 +112,9 @@ export function page({
         const changed = normalizePath(file)
         if (changed !== configPath && !changed.startsWith(`${contentDir}/`)) return
         for (const module of server.moduleGraph.idToModuleMap.values()) {
-          if (module.id?.startsWith(documentPrefix)) server.moduleGraph.invalidateModule(module)
+          if (module.id?.startsWith(documentPrefix) || module.id === documentsId) {
+            server.moduleGraph.invalidateModule(module)
+          }
         }
         server.ws.send({ type: 'full-reload' })
       })
@@ -116,7 +127,7 @@ export function page({
         try {
           const entry = await findPage(slug)
           if (!entry) {
-            if (slug !== '') return next()
+            if (slug !== '' || existsSync(htmlFile(root, ''))) return next()
             res.setHeader('Content-Type', 'text/html')
             return res.end(pageList(await listPages(contentDir)))
           }
@@ -135,6 +146,7 @@ export function page({
       })
     },
     resolveId(id) {
+      if (id === documentsUrl) return documentsId
       const entry = virtualSlug(id, '/@page/entry.js')
       if (entry !== undefined) return entryPrefix + entry
       const document = virtualSlug(id, '/@page/document.js')
@@ -144,6 +156,14 @@ export function page({
       return undefined
     },
     async load(id) {
+      if (id === documentsId) {
+        const pages = await listPages(contentDir)
+        const items = pages.map(
+          ({ slug }) =>
+            `  ${JSON.stringify(slug)}: () => import(${JSON.stringify(documentUrl(slug))}),`,
+        )
+        return `export default {\n${items.join('\n')}\n}\n`
+      }
       if (id.startsWith(entryPrefix)) {
         const slug = id.slice(entryPrefix.length)
         return [
@@ -168,14 +188,24 @@ export function page({
     },
     transformIndexHtml: {
       order: 'pre',
-      handler: (_html, ctx) => [
-        { tag: 'script', children: themePreload, injectTo: 'head' },
-        {
-          tag: 'script',
-          attrs: { type: 'module', src: entryUrl(slugOfHtml(ctx.filename)) },
-          injectTo: 'body',
-        },
-      ],
+      handler: async (_html, ctx) => {
+        const slug = slugOfHtml(ctx.filename)
+        if (!(await findPage(slug))) return []
+        const src = entry ? `/${entry.replace(/^\.?\//, '')}` : entryUrl(slug)
+        return [
+          { tag: 'script', children: themePreload, injectTo: 'head' },
+          ...(entry
+            ? [
+                {
+                  tag: 'meta',
+                  attrs: { name: slugMetaName, content: slug },
+                  injectTo: 'head' as const,
+                },
+              ]
+            : []),
+          { tag: 'script', attrs: { type: 'module', src }, injectTo: 'body' },
+        ]
+      },
     },
   }
 }

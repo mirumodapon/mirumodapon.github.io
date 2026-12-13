@@ -20,10 +20,10 @@ describe('MarkdownPage', () => {
     expect(html).toContain('<div class="page-markdown"><p>Hi <span')
   })
 
-  it('keeps the theme toggle in a fixed corner after the content', () => {
+  it('puts the theme toggle in the header, after the heading', () => {
     const html = renderToStaticMarkup(<MarkdownPage document={document} />)
     expect(html).toMatch(
-      /<\/main><div class="ctp:fixed ctp:right-4 ctp:bottom-4[^"]*"><span[^>]*><button[^>]*aria-label="跟隨系統"[^>]*><i class="ti ti-device-desktop/,
+      /自我介紹<\/p><\/div><span[^>]*><button[^>]*aria-label="跟隨系統"[^>]*><i class="ti ti-device-desktop/,
     )
   })
 })

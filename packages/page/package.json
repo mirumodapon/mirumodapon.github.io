@@ -8,7 +8,8 @@
     "./config": "./src/config.ts",
     "./index.css": "./src/index.css",
     "./markdown.css": "./src/markdown.css",
-    "./vite": "./src/vite/index.ts"
+    "./vite": "./src/vite/index.ts",
+    "./documents": "./src/documents.d.ts"
   },
   "scripts": {
     "typecheck": "tsc",

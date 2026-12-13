@@ -18,12 +18,21 @@ export function MarkdownPage({ config = {}, document }: MarkdownPageProps) {
   return (
     <div className={layout.shell}>
       <main className={layout.main}>
-        <PageHeader title={document.title} description={document.description} />
+        <PageHeader
+          title={document.title}
+          description={document.description}
+          actions={
+            <CtpThemeToggle
+              mode={theme}
+              onChange={setTheme}
+              labels={themeLabels}
+              iconOnly
+              tooltipSide="bottom"
+            />
+          }
+        />
         <PageContent html={document.html} components={config.components} />
       </main>
-      <div className={layout.theme}>
-        <CtpThemeToggle mode={theme} onChange={setTheme} labels={themeLabels} iconOnly />
-      </div>
     </div>
   )
 }

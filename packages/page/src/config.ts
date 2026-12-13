@@ -20,6 +20,9 @@ export const defaultThemeLabels: CtpThemeLabels = {
 
 export const themeStorageKey = 'page:theme'
 
+/** `<meta name>` that tells an app entry which page's HTML it was loaded from. */
+export const slugMetaName = 'page-slug'
+
 export function definePage(config: PageConfig): PageConfig {
   return config
 }

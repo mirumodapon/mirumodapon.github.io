@@ -7,7 +7,5 @@ export const layout = {
   heading: 'ctp:flex ctp:min-w-0 ctp:flex-col ctp:gap-2',
   title: 'ctp:text-3xl ctp:font-bold ctp:text-text',
   description: 'ctp:text-subtext0',
-  theme:
-    'ctp:fixed ctp:right-4 ctp:bottom-4 ctp:rounded-lg ctp:bg-base ctp:shadow-lg ctp:sm:right-6 ctp:sm:bottom-6',
   content: 'page-markdown',
 } as const

@@ -12,4 +12,8 @@ describe('PageHeader', () => {
     const html = renderToStaticMarkup(<PageHeader title="關於" description="嗨" />)
     expect(html).toMatch(/<h1[^>]*>關於<\/h1><p[^>]*>嗨<\/p>/)
   })
+  it('puts the actions after the heading', () => {
+    const html = renderToStaticMarkup(<PageHeader title="關於" actions={<button>切換</button>} />)
+    expect(html).toMatch(/<\/h1><\/div><button>切換<\/button><\/header>/)
+  })
 })
