@@ -4,7 +4,7 @@ description: 請 LLM 寫故事書並產生 StoryLang 設定檔的提示詞
 icon: prompt
 tags: [Prompt, LLM]
 catalog: Vibe
-url: https://github.com/mirumodapon/story-lang/blob/main/docs/llm-prompt.md
+url: https://github.com/mirumodapon/story-lang
 ---
 
 ## 簡介
