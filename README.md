@@ -7,6 +7,7 @@ mirumo.net 的個人網站：網站首頁、街機風格的起始頁，以及它
 - **Apps 清單**：`/apps/`
 - **專案清單**：`/projects/`
 - **喜愛清單**：`/likes/`
+- **Shameful 清單**：`/shameful/`
 - **大字訊息**：`/sm/`
 - **Markdown 編輯器**：`/mkedit/`
 - **Storybook**：`/storybook/`
@@ -22,6 +23,7 @@ mirumo.net 的個人網站：網站首頁、街機風格的起始頁，以及它
 | `apps/apps-list`         | `@mirumo/apps-list`     | Apps 清單（Vite + React）               |
 | `apps/projects-list`     | `@mirumo/projects-list` | 專案清單（Vite + React）                |
 | `apps/likes-list`        | `@mirumo/likes-list`    | 喜愛的工具與事物清單（Vite + React）    |
+| `apps/shameful-list`     | `@mirumo/shameful-list` | Shameful 清單（Vite + React）           |
 | `apps/sm`                | `@mirumo/sm`            | 全螢幕大字訊息（Vite + React）          |
 | `apps/mkedit`            | `@mirumo/mkedit`        | Markdown 編輯器與即時預覽               |
 | `apps/storybook`         | `@mirumo/storybook`     | 元件展示與文件                          |
@@ -59,6 +61,7 @@ pnpm --filter @mirumo/home dev           # 起始頁
 pnpm --filter @mirumo/apps-list dev      # Apps 清單
 pnpm --filter @mirumo/projects-list dev  # 專案清單
 pnpm --filter @mirumo/likes-list dev     # 喜愛清單
+pnpm --filter @mirumo/shameful-list dev  # Shameful 清單
 pnpm --filter @mirumo/sm dev             # 大字訊息
 pnpm --filter @mirumo/mkedit dev         # Markdown 編輯器
 pnpm --filter @mirumo/storybook dev      # Storybook
@@ -78,6 +81,7 @@ pnpm --filter @mirumo/home build        # 輸出到 apps/home/dist/
 pnpm --filter @mirumo/apps-list build   # 輸出到 apps/apps-list/dist/
 pnpm --filter @mirumo/projects-list build  # 輸出到 apps/projects-list/dist/
 pnpm --filter @mirumo/likes-list build  # 輸出到 apps/likes-list/dist/
+pnpm --filter @mirumo/shameful-list build  # 輸出到 apps/shameful-list/dist/
 pnpm --filter @mirumo/sm build          # 輸出到 apps/sm/dist/
 pnpm --filter @mirumo/mkedit build      # 輸出到 apps/mkedit/dist/
 pnpm --filter @mirumo/storybook build   # 輸出到 apps/storybook/storybook-static/
@@ -422,6 +426,7 @@ GitHub Actions（`.github/workflows/`）：
 | `/apps/`      | Apps 清單                            |
 | `/projects/`  | 專案清單                             |
 | `/likes/`     | 喜愛清單                             |
+| `/shameful/`  | Shameful 清單                        |
 | `/start/`     | 起始頁                               |
 | `/sm/`        | 大字訊息                             |
 | `/mkedit/`    | Markdown 編輯器                      |
