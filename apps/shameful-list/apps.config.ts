@@ -13,5 +13,12 @@ export default defineExplore({
       description: '用故事書學語言：故事中的部分詞彙換成要學的語言',
       tags: ['Vibe', 'Language'],
     },
+    {
+      name: 'Social',
+      url: 'https://social.mirumo.net/',
+      icon: 'message-circle',
+      description: '社群動態風格的個人短文網站',
+      tags: ['Vibe', 'Blog'],
+    },
   ],
 })
