@@ -27,11 +27,6 @@ export function SiteShell({
       onClick={onClick}
       className="ctp:relative ctp:min-h-dvh ctp:overflow-hidden ctp:bg-base ctp:font-sans ctp:text-text ctp:antialiased ctp:selection:bg-mauve/30"
     >
-      <div
-        aria-hidden
-        className="ctp:pointer-events-none ctp:absolute ctp:inset-x-0 ctp:-top-40 ctp:mx-auto ctp:h-96 ctp:max-w-3xl ctp:rounded-full ctp:bg-linear-to-r ctp:from-mauve/25 ctp:via-pink/20 ctp:to-blue/25 ctp:blur-3xl"
-      />
-
       <div className="ctp:relative ctp:mx-auto ctp:flex ctp:min-h-dvh ctp:max-w-5xl ctp:flex-col ctp:px-4 ctp:sm:px-6">
         <header className="ctp:flex ctp:items-center ctp:justify-between ctp:py-6">
           <a

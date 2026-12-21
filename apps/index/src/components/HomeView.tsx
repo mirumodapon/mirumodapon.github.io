@@ -26,7 +26,7 @@ export function HomeView({ site }: { site: SiteConfig }) {
   return (
     <div className="ctp:flex ctp:flex-col ctp:gap-16 ctp:pt-10 ctp:sm:pt-16">
       <section className="ctp:flex ctp:flex-col ctp:items-start ctp:gap-6">
-        <span className="ctp:size-28 ctp:overflow-hidden ctp:rounded-3xl ctp:bg-linear-to-br ctp:from-mauve/20 ctp:to-pink/20 ctp:shadow-lg ctp:ring-1 ctp:shadow-mauve/15 ctp:ring-surface0">
+        <span className="ctp:size-28 ctp:overflow-hidden ctp:rounded-3xl ctp:shadow-lg ctp:ring-1 ctp:shadow-mauve/15 ctp:ring-surface0">
           <img
             src={site.avatar.src}
             alt={site.avatar.alt}
