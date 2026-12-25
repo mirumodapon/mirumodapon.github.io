@@ -54,6 +54,14 @@ export default defineExplore({
       badges: ['NEW'],
     },
     {
+      name: 'Code Monitor',
+      url: 'https://github.com/mirumodapon/code-monitor',
+      icon: 'chart-bar',
+      description: '終端機裡即時更新的程式碼行數儀表板',
+      tags: ['工具', 'CLI'],
+      badges: ['NEW'],
+    },
+    {
       name: 'Home',
       url: '../start/',
       icon: 'home',
