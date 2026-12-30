@@ -12,7 +12,10 @@ export function sourceLines(md: MarkdownIt) {
   })
   const fence = md.renderer.rules.fence!
   md.renderer.rules.fence = (tokens, index, options, env, self) => {
-    const html = fence(tokens, index, options, env, self)
+    const html = fence(tokens, index, options, env, self).replace(
+      new RegExp(`(<code\\b[^>]*?)\\s${sourceLineAttribute}="\\d+"`),
+      '$1',
+    )
     const line = tokens[index]!.attrGet(sourceLineAttribute)
     if (line === null || /^<pre\b[^>]*\sdata-source-line=/.test(html)) return html
     return html.replace(/^<pre\b/, `<pre ${sourceLineAttribute}="${line}"`)
