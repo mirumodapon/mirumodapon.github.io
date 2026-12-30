@@ -15,6 +15,14 @@ export default defineExplore({
       badges: ['BETA'],
     },
     {
+      name: 'Travinfo',
+      url: 'https://travel.mirumo.net',
+      icon: 'luggage',
+      description: '旅遊小書：旅程與行程規劃，可離線使用',
+      tags: ['工具', '旅行'],
+      badges: ['NEW'],
+    },
+    {
       name: 'Avalon',
       url: 'https://avalon.mirumo.net',
       icon: 'swords',
